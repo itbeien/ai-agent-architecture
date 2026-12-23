@@ -2,7 +2,7 @@
 
 > **用 50 年不变的计算机体系结构底层法则，降维拆解每天都在变的 AI 框架。**
 >
-> 本仓库为 **@贝恩聊架构 · 《AI Agent 体系结构》30 期系列** 的总入口与知识库，包含 30 期完整规划蓝图、权威论文/经典书籍/开源实现溯源索引、大厂架构师高频追问，以及 **实战 Lab 4（6 套 45 分钟顶级大厂架构师终面白板演练模板）**。
+> 本仓库为 **@贝恩聊架构 · 《AI Agent 体系结构》30 期系列** 的唯一官方总仓（Monorepo），统一沉淀 **30 期总蓝图、底层原理笔记、权威溯源索引** 以及 **4 大渐进式企业级实战项目（Labs 1–4）**。
 
 ## 三大原则
 
@@ -12,18 +12,31 @@
 
 ---
 
-## 系列配套实战代码仓（4 大渐进式里程碑）
+## 仓库目录结构（4 大渐进式实战子项目）
 
-| 里程碑 | 仓库 | 对应期数 | 核心内容 |
+```text
+ai-agent-architecture/
+├── docs/                                # 30 期总蓝图、权威溯源索引
+├── episodes/                            # 第 01～30 期文字笔记、架构图与高频追问
+└── labs/
+    ├── lab1-kv-cache-bench/             # 第 01～06 期：KV Cache / TTFT 压测与 GPU 显存算账器
+    ├── lab2-mini-agent-kernel/          # 第 07～12 期：500 行零框架 Mini-Agent Kernel
+    ├── lab3-enterprise-gateway/         # 第 13～24 期：企业级 Agent 治理与网关四件套
+    └── lab4-whiteboard-interviews/      # 第 25～30 期：6 套 45 分钟大厂架构师终面白板演练模板
+```
+
+| 实战里程碑 | 目录路径 | 对应期数 | 核心内容 |
 | :--- | :--- | :--- | :--- |
-| **总入口 + 实战 Lab 4** | [`ai-agent-architecture`](https://github.com/itbeien/ai-agent-architecture)（本仓） | 第 01～30 期 | 30 期总蓝图、学习路线图、权威溯源索引、6 套大厂架构师终面白板模板 |
-| **实战 Lab 1** | [`llm-kv-cache-bench`](https://github.com/itbeien/llm-kv-cache-bench) | 第 01～06 期 | KV Cache 前缀命中率与 TTFT 压测脚本 + GPU 显存与并发容量算账器 |
-| **实战 Lab 2** | [`mini-agent-kernel`](https://github.com/itbeien/mini-agent-kernel) | 第 07～12 期 | 500 行零框架 Mini-Agent Kernel（前缀锁定、混合记忆、沙箱闸门、Checkpoint 续传、Trace、Golden Eval） |
-| **实战 Lab 3** | [`enterprise-agent-gateway`](https://github.com/itbeien/enterprise-agent-gateway) | 第 13～24 期 | 企业级四件套加固（Constrained JSON、HITL 审批挂起恢复、级联 FinOps 路由、多租户 ACL 与 PII 脱敏网关） |
+| **实战 Lab 1** | [`labs/lab1-kv-cache-bench`](./labs/lab1-kv-cache-bench/README.md) | 第 01～06 期 | KV Cache 前缀命中率与 TTFT 压测脚本 + GPU 显存与并发容量算账器 |
+| **实战 Lab 2** | [`labs/lab2-mini-agent-kernel`](./labs/lab2-mini-agent-kernel/README.md) | 第 07～12 期 | 500 行零框架 Mini-Agent Kernel（前缀锁定、混合记忆、沙箱闸门、Checkpoint 续传、Trace、Golden Eval） |
+| **实战 Lab 3** | [`labs/lab3-enterprise-gateway`](./labs/lab3-enterprise-gateway/README.md) | 第 13～24 期 | 企业级四件套加固（Constrained JSON、HITL 审批挂起恢复、级联 FinOps 路由、多租户 ACL 与 PII 脱敏网关） |
+| **实战 Lab 4** | [`labs/lab4-whiteboard-interviews`](./labs/lab4-whiteboard-interviews/README.md) | 第 25～30 期 | 6 套 45 分钟顶级大厂架构师终面白板演练模板（需求澄清 → 容量成本估算 → 架构图 → 故障与 Trade-off 追问） |
 
 ---
 
 ## 30 期总蓝图
+
+完整细节见 [`docs/SERIES_BLUEPRINT.md`](./docs/SERIES_BLUEPRINT.md)。
 
 ### 第一季：底层底座与核心同构（第 01～12 期）
 - **第 01 期**：Context Window = CPU 缓存（KV Cache 前缀命中、Context Rot、四层治理）
@@ -60,14 +73,3 @@
 - **第 28 期**：金融/医疗级高合规知识问答与风控 Agent 端到端架构拆解
 - **第 29 期**：超低延迟实时语音/多模态交互 Agent 端到端架构拆解
 - **第 30 期**：企业级 AI Agent 平台（Agent OS）总架构设计
-
----
-
-## 目录结构（规划）
-
-```text
-ai-agent-architecture/
-├── docs/                  # 30 期总蓝图、权威溯源清单与方法论文档
-├── episodes/              # 按期整理的文字笔记、架构图与高频追问
-└── whiteboard-lab4/       # 实战 Lab 4：6 套 45 分钟大厂架构师终面白板模板
-```
